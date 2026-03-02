@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #030712;
+    /* Slate 950 */
+    --foreground: #f8fafc;
+    /* Primary / Indigo */
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    /* Accent / Pink/Purple */
+    --accent: #d946ef;
+
+    /* Surface backgrounds */
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    /* Slate 900 semi-transparent */
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-highlight: rgba(255, 255, 255, 0.15);
+
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-50 antialiased selection:bg-indigo-500/30 font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Mesh Gradient Background Elements */
+.bg-mesh-container {
+  @apply fixed inset-0 overflow-hidden pointer-events-none z-0;
+  background-color: var(--background);
+}
+
+.bg-mesh-blob-1 {
+  @apply absolute rounded-full mix-blend-screen filter blur-[100px] opacity-40 animate-pulse;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.8) 0%, rgba(99, 102, 241, 0) 70%);
+  width: 600px;
+  height: 600px;
+  top: -100px;
+  left: -100px;
+}
+
+.bg-mesh-blob-2 {
+  @apply absolute rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-pulse;
+  animation-delay: 2s;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.7) 0%, rgba(217, 70, 239, 0) 70%);
+  width: 500px;
+  height: 500px;
+  top: 20%;
+  right: -50px;
+}
+
+.bg-mesh-blob-3 {
+  @apply absolute rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-pulse;
+  animation-delay: 4s;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.6) 0%, rgba(14, 165, 233, 0) 70%);
+  width: 700px;
+  height: 700px;
+  bottom: -200px;
+  left: 20%;
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Glassmorphism Utilities */
+  .glass {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .glass-panel {
+    @apply bg-slate-800/40 backdrop-blur-md border border-white/5;
+  }
+
+  .glass-input {
+    @apply bg-slate-950/50 border border-white/10 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 text-white placeholder-slate-500 transition-all;
+  }
+
+  /* Text Gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-indigo-600;
+  }
+}
+
+/* Custom Scrollbar for Dark Theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700/50 rounded-full border-[1px] border-solid border-transparent bg-clip-padding;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600/80;
+}
+
+/* Custom scroller class if needed */
+.scroller::-webkit-scrollbar {
+  width: 4px;
+}
